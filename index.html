@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>EduManage</h2>
+
+        <ul>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#students">Students</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#attendance">Attendance</a></li>
+    <li><a href="#examinations">Examinations</a></li>
+    <li><a href="#marks">Marks & Results</a></li>
+    <li><a href="#fees">Fee Management</a></li>
+    <li><a href="#settings">Settings</a></li>
+</ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+       <div class="dashboard-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back! Here's your student management overview.</p>
+    </div>
+    <div class="header-badge">
+        <span>●</span> Admin Dashboard
+    </div>
+</div>
+        <!-- Dashboard Cards -->
+        <div class="stats-container" id="dashboard">
+
+            <div class="student-card">
+                <h3>👨‍🎓 Total Students</h3>
+                <p id="totalStudents">2</p>
+            </div>
+
+            <div class="student-card">
+    <h3>Total Teachers</h3>
+    <p id="totalTeachers">0</p>
+</div>
+
+            <div class="student-card">
+                <h3>Total Courses</h3>
+                <p>12</p>
+            </div>
+            <div class="student-card">
+    <h3>Application Name</h3>
+    <p style="font-size: 20px;">EduManage</p>
+</div>
+<div class="student-card">
+    <h3>Total Paid Fees</h3>
+    <p id="totalPaidFees">₹0</p>
+</div>
+<div class="student-card">
+    <h3>Total Present</h3>
+    <p id="totalPresent">0</p>
+</div>
+
+<div class="student-card">
+    <h3>Total Absent</h3>
+    <p id="totalAbsent">0</p>
+</div>
+<div class="student-card">
+    <h3>Total Pending Fees</h3>
+    <p id="totalPendingFees">₹0</p>
+</div>
+        </div>
+
+<!-- Recent Activity Section -->
+<div class="student-section" id="recentActivity">
+    <h2>📋 Recent Activity</h2>
+    <ul id="activityList" class="activity-list">
+        <li>No recent activities yet.</li>
+    </ul>
+</div>
+
+
+        <!-- Add Student Form -->
+        <div class="student-section" id="students">
+    <h2>Add New Student</h2>
+
+            <form id="studentForm">
+
+                <input
+                    type="text"
+                    id="studentId"
+                    placeholder="Student ID"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Student Name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="department"
+                    placeholder="Department"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <button type="submit">Add Student</button>
+
+            </form>
+
+        </div>
+
+        <!-- Student Details Table -->
+        <div class="student-section">
+
+            <h2>Student Details</h2>
+            <input
+    type="text"
+    id="searchStudent"
+    placeholder="Search by Student ID or Name..."
+>
+
+            <table id="studentTable">
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTableBody">
+
+                    <tr>
+                        <td>101</td>
+                        <td>Arun Kumar</td>
+                        <td>CSBS</td>
+                        <td>arun@gmail.com</td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td>102</td>
+                        <td>Priya</td>
+                        <td>CSE</td>
+                        <td>priya@gmail.com</td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+<!-- Teacher Management Section -->
+<div class="student-section" id="teachers">
+    <h2>Teacher Management</h2>
+
+    <h3>Add New Teacher</h3>
+
+    <form id="teacherForm">
+
+        <input
+            type="text"
+            id="teacherId"
+            placeholder="Teacher ID"
+            required
+        >
+
+        <input
+            type="text"
+            id="teacherName"
+            placeholder="Teacher Name"
+            required
+        >
+
+        <input
+            type="text"
+            id="teacherDepartment"
+            placeholder="Department"
+            required
+        >
+
+        <input
+            type="email"
+            id="teacherEmail"
+            placeholder="Email Address"
+            required
+        >
+
+        <button type="submit">Add Teacher</button>
+
+    </form>
+
+    <h3 style="margin-top: 25px;">Teacher Details</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Teacher ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="teacherTableBody">
+        </tbody>
+    </table>
+</div>    
+<!-- Attendance Management Section -->
+<div class="student-section" id="attendance">
+    <h2>Attendance Management</h2>
+    <form id="attendanceForm">
+
+    <input
+        type="text"
+        id="attendanceStudentId"
+        placeholder="Student ID"
+        required
+    >
+
+    <input
+        type="date"
+        id="attendanceDate"
+        required
+    >
+
+        <select id="attendanceStatus" required>
+            <option value="">Select Attendance</option>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button type="submit">Mark Attendance</button>
+
+    </form>
+
+    <h3 style="margin-top: 25px;">Attendance Records</h3>
+
+    <table>
+        <thead>
+    <tr>
+        <th>Student ID</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+
+        <tbody id="attendanceTableBody">
+        </tbody>
+    </table>
+
+
+</div>
+
+<!-- Examination Management Section -->
+<div class="student-section" id="examinations">
+    <h2>Examination Management</h2>
+
+    <h3>Add New Examination</h3>
+
+    <form id="examForm">
+
+        <input
+            type="text"
+            id="examId"
+            placeholder="Examination ID"
+            required
+        >
+
+        <input
+            type="text"
+            id="examName"
+            placeholder="Examination Name"
+            required
+        >
+
+        <input
+            type="text"
+            id="examSubject"
+            placeholder="Subject"
+            required
+        >
+
+        <input
+            type="date"
+            id="examDate"
+            required
+        >
+
+        <input
+            type="number"
+            id="maxMarks"
+            placeholder="Maximum Marks"
+            min="1"
+            required
+        >
+
+        <button type="submit">Add Examination</button>
+
+    </form>
+
+    <h3 style="margin-top: 25px;">Examination Details</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Exam ID</th>
+                <th>Exam Name</th>
+                <th>Subject</th>
+                <th>Date</th>
+                <th>Maximum Marks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="examTableBody">
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Student Marks and Results Section -->
+<div class="student-section" id="marks">
+    <h2>Student Marks & Results</h2>
+
+    <h3>Enter Student Marks</h3>
+
+    <form id="marksForm">
+
+        <input
+            type="text"
+            id="marksStudentId"
+            placeholder="Student ID"
+            required
+        >
+
+        <input
+            type="text"
+            id="marksExamId"
+            placeholder="Examination ID"
+            required
+        >
+
+        <input
+            type="number"
+            id="marksObtained"
+            placeholder="Marks Obtained"
+            min="0"
+            required
+        >
+
+        <button type="submit">Submit Marks</button>
+
+    </form>
+
+    <h3 style="margin-top: 25px;">Student Results</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Exam ID</th>
+                <th>Marks</th>
+                <th>Maximum Marks</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+
+        <tbody id="marksTableBody">
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Fee Management Section -->
+<div class="student-section" id="fees">
+    <h2>Fee Management</h2>
+
+    <h3>Record Student Fee</h3>
+
+    <form id="feeForm">
+
+        <input
+            type="text"
+            id="feeStudentId"
+            placeholder="Student ID"
+            required
+        >
+
+        <input
+            type="number"
+            id="feeAmount"
+            placeholder="Fee Amount"
+            min="1"
+            required
+        >
+
+        <input
+            type="date"
+            id="feeDate"
+            required
+        >
+
+        <select id="feeStatus" required>
+            <option value="">Select Payment Status</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+        </select>
+
+        <button type="submit">Save Fee Record</button>
+
+    </form>
+
+    <h3 style="margin-top: 25px;">Fee Records</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Amount</th>
+                <th>Payment Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="feeTableBody">
+        </tbody>
+    </table>
+
+</div>
+<!-- Settings Section -->
+<div class="student-section" id="settings">
+    <h2>Settings</h2>
+
+    <h3>Application Information</h3>
+    <p>Application Name: EduManage</p>
+    <p>Version: 1.0</p>
+    <p>Student Management System</p>
+</div>
+
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
